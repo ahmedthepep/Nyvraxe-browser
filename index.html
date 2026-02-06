@@ -1175,7 +1175,7 @@
         shortcutCard.addEventListener('click', (e) => {
           // Don't open if delete button was clicked
           if (!e.target.closest('.delete-btn')) {
-            window.open(site.url, '_blank');
+            window.location.href = site.url;
           }
         });
         
@@ -1298,8 +1298,7 @@
       if (!query) return;
       
       const searchUrl = appConfig.searchEngines[config.activeSearchEngine].url + encodeURIComponent(query);
-      window.open(searchUrl, '_blank');
-      
+      window.location.href = searchUrl;
       // Clear input
       searchInput.value = '';
     }
